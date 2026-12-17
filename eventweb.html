@@ -1,0 +1,1219 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Eventify - Discover Events</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F7F8FC;
+    color: #202033;
+}
+
+nav {
+    background-color: #17233F;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 7%;
+}
+
+nav h2 {
+    font-size: 27px;
+    color: white;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav ul a {
+    text-decoration: none;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+nav ul a:hover {
+    color: #FF914D;
+}
+
+button {
+    background-color: #2864C5;
+    color: white;
+    border: none;
+    padding: 13px 23px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #FF914D;
+    transform: translateY(-2px);
+}
+
+.nav-buttons .login {
+    background: transparent;
+    border: 2px solid white;
+    margin-right: 8px;
+}
+
+.hero {
+    background:
+    linear-gradient(100deg, rgba(20,35,75,0.94), rgba(40,100,197,0.78)),
+    url("https://images.unsplash.com/photo-1501386761578-eac5c94b800a");
+
+    background-size: cover;
+    background-position: center;
+    min-height: 630px;
+    padding: 100px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 45px;
+    color: white;
+}
+
+.hero-content {
+    flex: 1.2;
+}
+
+.tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 10px 18px;
+    border-radius: 30px;
+    margin-bottom: 25px;
+    color: white;
+}
+
+.hero h1 {
+    font-size: 62px;
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #FF914D;
+}
+
+.hero-content > p {
+    font-size: 21px;
+    color: #D5D9E8;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.outline-btn {
+    background: transparent;
+    border: 2px solid white;
+    margin-left: 10px;
+}
+
+.stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 35px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 15px;
+}
+
+.stats h2 {
+    color: white;
+    font-size: 27px;
+}
+
+.stats div:nth-child(2) h2 {
+    color: #FF914D;
+}
+
+.stats p {
+    color: #C5C9D9;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.hero-card {
+    flex: 0.9;
+    background: rgba(255,255,255,0.13);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 15px;
+    border-radius: 25px;
+}
+
+.hero-card img {
+    width: 100%;
+    height: 335px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.hero-card-info {
+    padding: 15px 5px 5px;
+}
+
+.hero-card-info span {
+    background: #FF914D;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.hero-card-info h3 {
+    margin-top: 12px;
+}
+
+.hero-card-info p {
+    color: #D5D9E8;
+    margin-top: 8px;
+}
+
+section {
+    padding: 80px 7%;
+}
+
+.categories {
+    text-align: center;
+    background: #F7F8FC;
+}
+
+.tag-light {
+    display: inline-block;
+    background: #E8EEFC;
+    color: #2864C5;
+    padding: 9px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+section > h2,
+.categories h2 {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.section-description {
+    max-width: 620px;
+    margin: auto;
+    color: #666;
+    line-height: 1.6;
+    font-size: 17px;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 50px;
+}
+
+.category-card {
+    background: white;
+    padding: 30px;
+    border: 1px solid #EAEAF0;
+    border-radius: 20px;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.category-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px rgba(40,100,197,0.12);
+}
+
+.category-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 15px;
+    background: #EEF1FC;
+    color: #2864C5;
+    font-size: 27px;
+    margin-bottom: 18px;
+}
+
+.category-card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.category-card p {
+    color: #666;
+    line-height: 1.5;
+}
+
+.events {
+    background: white;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.section-heading h2 {
+    font-size: 40px;
+    margin-top: 5px;
+}
+
+.section-heading > p {
+    color: #666;
+}
+
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.event-card {
+    background: white;
+    border: 1px solid #EAEAF0;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.event-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(40,100,197,0.13);
+}
+
+.event-image {
+    height: 220px;
+    position: relative;
+}
+
+.event-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 7px 15px;
+    border-radius: 20px;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.purple {
+    background: #2864C5;
+}
+
+.orange {
+    background: #FF914D;
+}
+
+.dark {
+    background: #17233F;
+}
+
+.green {
+    background: #15966B;
+}
+
+.cyan {
+    background: #16B7CE;
+}
+
+.red {
+    background: #D94354;
+}
+
+.date {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #17233F;
+    color: #FF914D;
+    text-align: center;
+    padding: 9px 14px;
+    border-radius: 12px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.date small {
+    font-size: 12px;
+    color: white;
+}
+
+.event-info {
+    padding: 23px;
+}
+
+.event-info h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.event-info > p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 13px;
+    line-height: 1.4;
+}
+
+.ticket-row {
+    border-top: 1px solid #E5E5E5;
+    margin-top: 25px;
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ticket-row p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.ticket-row h3 {
+    color: #2864C5;
+    margin: 0;
+    font-size: 21px;
+}
+
+.ticket-row button {
+    padding: 13px 20px;
+}
+
+.featured {
+    background: #F1F3FC;
+    text-align: center;
+}
+
+.featured-card {
+    display: flex;
+    background: #17233F;
+    border-radius: 25px;
+    overflow: hidden;
+    text-align: left;
+    margin-top: 45px;
+    color: white;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.featured-card > img {
+    width: 50%;
+    object-fit: cover;
+    min-height: 480px;
+}
+
+.featured-info {
+    padding: 45px;
+    flex: 1;
+}
+
+.featured-badge {
+    background: #FF914D;
+    padding: 9px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.featured-info h2 {
+    font-size: 37px;
+    margin: 25px 0 18px;
+}
+
+.featured-info > p {
+    color: #B9C0D5;
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+.featured-details {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.featured-details div {
+    flex: 1;
+    background: rgba(255,255,255,0.1);
+    padding: 17px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 15px;
+}
+
+.featured-details p {
+    color: #B9C0D5;
+    margin-bottom: 10px;
+}
+
+.featured-details h3 {
+    font-size: 15px;
+}
+
+.featured-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    margin-top: 25px;
+    padding-top: 20px;
+}
+
+.featured-bottom p {
+    color: #B9C0D5;
+}
+
+.featured-bottom h2 {
+    color: #FF914D;
+    margin: 5px 0;
+}
+
+.featured-bottom button {
+    background: #FF914D;
+    padding: 17px 30px;
+}
+
+.why {
+    text-align: center;
+    background: white;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin-top: 50px;
+}
+
+.why-card {
+    border: 1px solid #EAEAF0;
+    padding: 30px 20px;
+    border-radius: 20px;
+    background: white;
+    transition: 0.3s;
+}
+
+.why-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(40,100,197,0.1);
+}
+
+.why-card span {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 58px;
+    height: 58px;
+    background: #E8EEFC;
+    color: #2864C5;
+    border-radius: 50%;
+    font-size: 26px;
+    margin-bottom: 18px;
+}
+
+.why-card h3 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.why-card p {
+    color: #666;
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+.organizer {
+    margin-top: 90px;
+    padding: 55px 40px;
+    border-radius: 25px;
+    background: linear-gradient(110deg, #2864C5, #17233F);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+}
+
+.organizer span {
+    background: #FF914D;
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.organizer h2 {
+    font-size: 37px;
+    margin: 20px 0 12px;
+}
+
+.organizer p {
+    color: #D0D9EF;
+    font-size: 17px;
+}
+
+.organizer button {
+    background: #FF914D;
+    padding: 20px 30px;
+    white-space: nowrap;
+}
+
+.newsletter {
+    text-align: center;
+    background: #F1F3FC;
+    margin: 50px 7%;
+    border: 1px solid #D5DDF2;
+    border-radius: 25px;
+    padding: 55px 20px;
+}
+
+.newsletter h2 {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.newsletter > p {
+    color: #666;
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 0 auto 25px;
+}
+
+.subscribe {
+    display: flex;
+    max-width: 735px;
+    margin: auto;
+}
+
+.subscribe input {
+    flex: 1;
+    padding: 17px 22px;
+    border: 1px solid #CBD3E9;
+    border-radius: 30px 0 0 30px;
+    outline: none;
+    font-size: 15px;
+}
+
+.subscribe button {
+    border-radius: 0 30px 30px 0;
+    padding: 17px 30px;
+}
+
+footer {
+    background: #171B31;
+    color: white;
+    padding: 65px 7% 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 0.7fr 1fr 1.1fr;
+    gap: 45px;
+}
+
+.footer-grid h2 {
+    font-size: 28px;
+    margin-bottom: 18px;
+}
+
+.footer-grid h3 {
+    margin-bottom: 20px;
+}
+
+.footer-grid p,
+.footer-grid a {
+    color: #D0D0DC;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.footer-grid a {
+    display: block;
+    text-decoration: none;
+}
+
+.footer-grid a:hover {
+    color: #FF914D;
+}
+
+.footer-grid .social {
+    margin-top: 20px;
+    font-size: 22px;
+}
+
+.copyright {
+    text-align: center;
+    color: #B7B7C5;
+    border-top: 1px solid #414153;
+    margin-top: 45px;
+    padding-top: 25px;
+}
+
+@media screen and (max-width: 1000px) {
+
+    nav {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .hero {
+        flex-direction: column;
+    }
+
+    .hero-card {
+        width: 100%;
+    }
+
+    .category-grid,
+    .event-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .featured-card {
+        flex-direction: column;
+    }
+
+    .featured-card > img {
+        width: 100%;
+        min-height: 300px;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 600px) {
+
+    nav {
+        flex-direction: column;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        padding: 60px 6%;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .stats {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .category-grid,
+    .event-grid,
+    .why-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .featured-info {
+        padding: 25px;
+    }
+
+    .featured-info h2 {
+        font-size: 28px;
+    }
+
+    .featured-details {
+        flex-direction: column;
+    }
+
+    .organizer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+        padding: 35px 25px;
+    }
+
+    .organizer h2 {
+        font-size: 28px;
+    }
+
+    .subscribe {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .subscribe input,
+    .subscribe button {
+        border-radius: 30px;
+        width: 100%;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+}
+
+</style>
+
+<body>
+
+<nav>
+    <h2>Eventify</h2>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#explore">Explore Events</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-buttons">
+        <button class="login">Login</button>
+        <button>Create Account</button>
+    </div>
+</nav>
+
+<section id="home" class="hero">
+
+    <div class="hero-content">
+
+        <span class="tag"> India's #1 Live Event Discovery Platform</span>
+
+        <h1>Discover Events. <span>Create Memories.</span></h1>
+
+        <p>
+            Find exciting concerts, workshops, conferences,
+            and experiences happening around you.
+        </p>
+
+        <button>Explore Events</button>
+        <button class="outline-btn">⊕ Host an Event</button>
+
+        <div class="stats">
+            <div>
+                <h2>500+</h2>
+                <p>Live Events Monthly</p>
+            </div>
+
+            <div>
+                <h2>120K+</h2>
+                <p>Happy Attendees</p>
+            </div>
+
+            <div>
+                <h2>4.9/5</h2>
+                <p>Verified Organizer Rating</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="hero-card">
+
+        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87" alt="Live Event">
+
+        <div class="hero-card-info">
+            <span>Trending Now</span>
+            <h3>Live Concerts & Tech Summits</h3>
+            <p> 15+ Cities</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="categories" class="categories">
+
+    <span class="tag-light">BROWSE INTERESTS</span>
+
+    <h2>Explore Events by Category</h2>
+
+    <p class="section-description">
+        Curated experiences across music, technology, sports,
+        and culture tailored to your passion.
+    </p>
+
+    <div class="category-grid">
+
+        <div class="category-card">
+                       <h3>Music & Concerts</h3>
+            <p>Live stadium tours, indie acoustic nights, EDM festivals, and classical symphony performances.</p>
+        </div>
+
+        <div class="category-card">
+                        <h3>Technology & Workshops</h3>
+            <p>Hands-on coding bootcamps, AI developer summits, hackathons, and product design labs.</p>
+        </div>
+
+        <div class="category-card">
+                       <h3>Business Conferences</h3>
+            <p>Startup pitch days, leadership forums, investor networking meetups, and growth masterclasses.</p>
+        </div>
+
+        <div class="category-card">
+            
+            <h3>Sports Events</h3>
+            <p>City marathons, cycling rallies, cricket tournaments, e-sports arenas, and fitness challenges.</p>
+        </div>
+
+        <div class="category-card">
+                        <h3>Art & Entertainment</h3>
+            <p>Contemporary art galleries, stand-up comedy specials, theatre plays, and photography exhibitions.</p>
+        </div>
+
+        <div class="category-card">
+                        <h3>Food Festivals</h3>
+            <p>Gourmet street food carnivals, artisanal coffee tastings, culinary pop-ups, and dessert fairs.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="explore" class="events">
+
+    <div class="section-heading">
+        <div>
+            <span class="tag-light">DON'T MISS OUT</span>
+            <h2>Upcoming Events</h2>
+        </div>
+
+        <p>Book your passes early for top-rated events across North India</p>
+    </div>
+
+    <div class="event-grid">
+
+        <div class="event-card">
+            <div class="event-image">
+                <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87" alt="Technology Summit">
+                <span class="badge purple">Technology</span>
+                <span class="date">18<br><small>APR</small></span>
+            </div>
+
+            <div class="event-info">
+                <h3>Tech Innovators Summit</h3>
+                <p> Saturday, 18 April 2026</p>
+                <p> 10:00 AM – 5:00 PM</p>
+                <p> IT Park Convention Center, Chandigarh</p>
+
+                <div class="ticket-row">
+                    <div>
+                        <p>Ticket Price</p>
+                        <h3>₹1,499</h3>
+                    </div>
+                    <button>Register Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="event-card">
+            <div class="event-image">
+                <img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea" alt="Music Festival">
+                <span class="badge orange">Music</span>
+                <span class="date">25<br><small>APR</small></span>
+            </div>
+
+            <div class="event-info">
+                <h3>Summer Music Festival</h3>
+                <p> Saturday, 25 April 2026</p>
+                <p> 4:00 PM – 11:00 PM</p>
+                <p> JLN Stadium Arena, Delhi</p>
+
+                <div class="ticket-row">
+                    <div>
+                        <p>Ticket Price</p>
+                        <h3>₹2,299</h3>
+                    </div>
+                    <button>Register Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="event-card">
+            <div class="event-image">
+                <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622" alt="Business Conference">
+                <span class="badge dark">Business</span>
+                <span class="date">03<br><small>MAY</small></span>
+            </div>
+
+            <div class="event-info">
+                <h3>Startup Growth Conference</h3>
+                <p> Sunday, 03 May 2026</p>
+                <p>9:30 AM – 6:00 PM</p>
+                <p> Cyber Hub Auditorium, Gurugram</p>
+
+                <div class="ticket-row">
+                    <div>
+                        <p>Ticket Price</p>
+                        <h3>₹1,999</h3>
+                    </div>
+                    <button>Register Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="event-card">
+            <div class="event-image">
+                <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5" alt="Marathon">
+                <span class="badge green">Sports</span>
+                <span class="date">10<br><small>MAY</small></span>
+            </div>
+
+            <div class="event-info">
+                <h3>City Marathon 2026</h3>
+                <p>Sunday, 10 May 2026</p>
+                <p>5:30 AM – 10:30 AM</p>
+                <p>Sukhna Lake Promenade, Chandigarh</p>
+
+                <div class="ticket-row">
+                    <div>
+                        <p>Ticket Price</p>
+                        <h3>₹799</h3>
+                    </div>
+                    <button>Register Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="event-card">
+            <div class="event-image">
+                <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6" alt="Art Exhibition">
+                <span class="badge cyan">Art</span>
+                <span class="date">16<br><small>MAY</small></span>
+            </div>
+
+            <div class="event-info">
+                <h3>Creative Arts Exhibition</h3>
+                <p> Saturday, 16 May 2026</p>
+                <p> 11:00 AM – 7:00 PM</p>
+                <p>Jawahar Kala Kendra, Jaipur</p>
+
+                <div class="ticket-row">
+                    <div>
+                        <p>Ticket Price</p>
+                        <h3>₹499</h3>
+                    </div>
+                    <button>Register Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="event-card">
+            <div class="event-image">
+                <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1" alt="Food Festival">
+                <span class="badge red">Food</span>
+                <span class="date">24<br><small>MAY</small></span>
+            </div>
+
+            <div class="event-info">
+                <h3>Street Food Carnival</h3>
+                <p>Sunday, 24 May 2026</p>
+                <p>12:00 PM – 10:00 PM</p>
+                <p>Central Exhibition Grounds, Ambala</p>
+
+                <div class="ticket-row">
+                    <div>
+                        <p>Ticket Price</p>
+                        <h3>₹299</h3>
+                    </div>
+                    <button>Register Now</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="featured">
+
+    <span class="tag-light">SPOTLIGHT EXPERIENCE</span>
+    <h2>Event of the Month</h2>
+
+    <div class="featured-card">
+
+        <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063" alt="Music Gala">
+
+        <div class="featured-info">
+
+            <span class="featured-badge">Featured Festival  Limited VIP Passes</span>
+
+            <h2>Starlight Symphony & Indie Music Gala 2026</h2>
+
+            <p>
+                Experience an unforgettable open-air evening featuring
+                indie bands, live orchestral fusion, immersive laser
+                light shows, and gourmet culinary lounges under the stars.
+            </p>
+
+            <div class="featured-details">
+                <div>
+                    <p>Date & Time</p>
+                    <h3>June 14, 2026 • 6:00 PM</h3>
+                </div>
+
+                <div>
+                    <p>Venue</p>
+                    <h3>Leisure Valley Arena, Chandigarh</h3>
+                </div>
+            </div>
+
+            <div class="featured-bottom">
+                <div>
+                    <p>Passes Starting At</p>
+                    <h2>₹2,499</h2>
+                </div>
+
+                <button>Book Tickets</button>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="about" class="why">
+
+    <span class="tag-light">BUILT FOR ATTENDEES & HOSTS</span>
+    <h2>Why Choose Eventify?</h2>
+
+    <div class="why-grid">
+
+        <div class="why-card">
+                        <h3>Easy Online Registration</h3>
+            <p>Reserve your seat in under 60 seconds with instant digital passes sent directly to your inbox.</p>
+        </div>
+
+        <div class="why-card">
+            <span></span>
+            <h3>Verified Event Organizers</h3>
+            <p>Every host and venue goes through strict quality verification for safe, well-managed experiences.</p>
+        </div>
+
+        <div class="why-card">
+            
+            <h3>Multiple Event Categories</h3>
+            <p>From tech summits and marathons to art galleries and food carnivals, explore events for every mood.</p>
+        </div>
+
+        <div class="why-card">
+                        <h3>Secure Ticket Booking</h3>
+            <p>Encrypted checkout with transparent pricing, zero hidden fees, and hassle-free refund protection.</p>
+        </div>
+
+    </div>
+
+    <div class="organizer">
+
+        <div>
+            <span>For Creators & Event Hosts</span>
+            <h2>Have an Event to Organize?</h2>
+            <p>Bring your ideas to life. Create, promote, and manage your events with Eventify.</p>
+        </div>
+
+        <button>Start Organizing</button>
+
+    </div>
+
+</section>
+
+<section id="contact" class="newsletter">
+
+    <span class="tag-light">STAY UPDATED</span>
+    <h2>Never Miss an Event!</h2>
+
+    <p>
+        Subscribe to our weekly city guide for early-bird ticket drops,
+        exclusive discounts, and curated weekend events.
+    </p>
+
+    <div class="subscribe">
+        <input type="email" placeholder="Enter your email address...">
+        <button>Subscribe</button>
+    </div>
+
+</section>
+
+<footer>
+
+    <div class="footer-grid">
+
+        <div>
+            <h2>Eventify</h2>
+            <p>Eventify connects curious minds and music lovers with unforgettable concerts, workshops, conferences, and community festivals across India.</p>
+                    </div>
+
+                <div>
+            <h3>Event Categories</h3>
+            <p>Music & Concerts</p>
+            <p>Technology & Workshops</p>
+            <p>Business Conferences</p>
+            <p>Sports & Marathons</p>
+            <p>Art & Food Festivals</p>
+        </div>
+
+        <div>
+            <h3>Contact Us</h3>
+            <p>Plot 42, Rajiv Gandhi IT Park, Chandigarh</p>
+            <p>support@eventify.in</p>
+            <p>+91 172 400 8899</p>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        ©Eventify. All Rights Reserved.
+    </div>
+
+</footer>
+
+</body>
+</html>
